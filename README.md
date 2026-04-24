@@ -1,105 +1,101 @@
-# 🏠 Obsidian Knowledge Base Dashboard
+# 🏠 Obsidian 知识库仪表盘
 
-> A zero-configuration dashboard for Obsidian that auto-scans your vault and displays comprehensive writing statistics & visualizations.
+> 一键扫描 Obsidian 仓库，展示全面的知识库统计与可视化
 
-Automatically scans all Markdown files in your Obsidian Vault and renders a full statistics dashboard in a single document:
+自动扫描整个 Obsidian Vault 中的所有 Markdown 文件，在单个文档中展示完整的知识库统计：
 
-- **📊 Stats Cards** — Total word count, total notes, today's word count, 7-day average
-- **📅 Annual Heatmap** — GitHub-style contribution heatmap, last 365 days
-- **🔥 Writing Streak** — Current streak, longest streak, total active days, avg reading time
-- **📊 Monthly Trend** — Bar chart of monthly word counts, last 12 months
-- **📅 30-Day Calendar** — Month-view calendar showing daily writing volume
-- **🔄 Weekly Rhythm Donut** — Writing distribution by day of week (Monday-based)
-- **📅 Yearly Overview** — Table: notes per year, total words, avg words per note
-- **🏷️ Tag Cloud** — Visual word cloud of tag usage frequency
-- **📂 Category Stats** — Bar chart of article categories
-- **💊 Article Health** — Completion rate of description/tags/word count/reading time
-- **📏 Word Count Distribution** — 5-tier word count bucket distribution
-- **🔗 Link Stats** — Internal links, external links, avg words, avg reading time
-- **📚 Top 10 Longest** — The 10 longest articles in your vault
-- **🔄 Recently Updated** — 10 most recently updated articles
-- **🕐 Recently Created** — 10 most recently created articles
+- **📊 统计卡片** — 总字数、总笔记数、今日字数、7 日日均
+- **📅 年度创作热力图** — GitHub 风格贡献热力图，近 365 天创作记录
+- **🔥 创作连续记录** — 当前连续天数、历史最长连续、有创作天数、篇均阅读时长
+- **📊 月度创作趋势** — 近 12 个月创作量柱状图
+- **📅 30 天创作日历** — 月视图日历，直观看到每日创作量
+- **🔄 创作节奏环形图** — 按星期统计创作分布（周一为一周起始）
+- **📅 年度概览** — 按年份统计笔记数、总字数、篇均字数
+- **🏷️ 标签云** — 标签使用频率可视化
+- **📂 分类统计** — 文章分类条形统计
+- **💊 文章健康度** — 简介/标签/字数统计/阅读时间填写率
+- **📏 笔记字数分布** — 5 档字数区间分布
+- **🔗 链接统计** — 内链/外链数量、篇均字数、篇均阅读时长
+- **📚 Top 10 长文** — 字数最多的 10 篇文章
+- **🔄 最近更新** — 最近更新的 10 篇文章
+- **🕐 最近创建** — 最近创建的 10 篇文章
 
-## 📸 Preview
+## 🚀 快速开始
 
-> Open the dashboard document — data loads automatically in ~10-30 seconds depending on vault size.
+### 前置条件
 
-## 🚀 Quick Start
+1. 安装以下 Obsidian 插件：
+   - [Dataview](https://github.com/blacksmithgu/obsidian-dataview)（核心，必须）
+   - [Obsidian Style Settings](https://github.com/mgmeyers/obsidian-style-settings)（可选，用于主题样式调节）
+   - [Datacore](https://github.com/moelkaufman/obsidian-datacore)（可选）
 
-### Prerequisites
+2. 在 Obsidian 设置中启用 DataviewJS：**设置 → Dataview → Enable JavaScript Queries**。
 
-1. Install the following Obsidian community plugins:
-   - [Dataview](https://github.com/blacksmithgu/obsidian-dataview) (required)
-   - [Obsidian Style Settings](https://github.com/mgmeyers/obsidian-style-settings) (optional)
-   - [Datacore](https://github.com/moelkaufman/obsidian-datacore) (optional)
+### 安装步骤
 
-2. Enable DataviewJS in Obsidian settings: **Settings → Dataview → Enable JavaScript Queries**.
+#### 1. 添加 CSS 样式
 
-### Installation
-
-#### Step 1: Add CSS Snippet
-
-Copy `snippets/dashboard-stats.css` into your vault's `.obsidian/snippets/` folder:
+将 `snippets/dashboard-stats.css` 复制到你的 Obsidian Vault 目录下的 `.obsidian/snippets/` 文件夹：
 
 ```
-your-vault/
+你的Vault目录/
 └── .obsidian/
     └── snippets/
         └── dashboard-stats.css
 ```
 
-Then go to **Settings → Appearance → CSS Code Snippets** and enable `dashboard-stats`.
+在 Obsidian **设置 → 外观 → CSS 代码片段** 中启用 `dashboard-stats`。
 
-#### Step 2: Create Dashboard Document
+#### 2. 创建仪表盘文档
 
-Copy the content of `templates/dashboard-template.md` into a new note in your vault (e.g., `00-Dashboard`).
+将 `templates/仪表盘模板.md` 的内容复制到你的 Obsidian Vault 中的任意位置（建议命名为 `00-仪表盘` 或 `Dashboard`）。
 
-#### Step 3: Refresh
+#### 3. 刷新文档
 
-Open the note — the DataviewJS code block will auto-execute, scanning your vault and rendering all statistics. First load takes 10-30 seconds depending on note count.
+打开该文档，DataviewJS 代码块将自动执行，扫描全库并展示统计数据。首次加载可能需要 10-30 秒（取决于笔记数量）。
 
-## 📝 Frontmatter Properties
+## 📝 笔记属性规范
 
-The dashboard reads these properties from your notes' YAML frontmatter:
+仪表盘会自动从笔记的 YAML frontmatter 中提取以下属性：
 
-| Property | Field Name | Required | Example |
-|----------|------------|----------|---------|
-| Created | `创建时间` / `创建日期` | No* | `2025-03-26` |
-| Updated | `更新时间` / `更新日期` | No | `2026-04-24` |
-| Author | `作者` | No | `Your Name` |
-| Description | `简介` | No | `A brief description...` |
-| Tags | `标签` / `tags` | No | `[tech, tutorial]` |
-| Category | `分类` | No | `Technology` |
-| Word Count | `字数统计` | No | `"1248"` |
-| Reading Time | `阅读时间` | No | `"4分钟"` |
+| 属性 | 字段名 | 必填 | 示例 |
+|------|--------|------|------|
+| 创建时间 | `创建时间` / `创建日期` | 否* | `2025-03-26` |
+| 更新时间 | `更新时间` / `更新日期` | 否 | `2026-04-24` |
+| 作者 | `作者` | 否 | `张三` |
+| 简介 | `简介` | 否 | `一篇关于 Docker 部署的教程` |
+| 标签 | `标签` / `tags` | 否 | `[技术, 教程]` |
+| 分类 | `分类` | 否 | `技术教程` |
+| 字数统计 | `字数统计` | 否 | `"1248"` |
+| 阅读时间 | `阅读时间` | 否 | `"4分钟"` |
 
-> \* If `创建时间` is not set, falls back to file modification time (`mtime`).
+> \* 如果未填写 `创建时间`，系统会回退到文件修改时间（`mtime`）。
 
-### Example Frontmatter
+### 标准 Frontmatter 示例
 
 ```yaml
 ---
 tags:
-  - tech
-  - tutorial
-简介: A comprehensive guide to Docker deployment
+  - 技术
+  - 教程
+简介: 一篇关于 Docker 部署的完整教程
 更新时间: 2026-04-24
 创建时间: 2025-03-26
-作者: Your Name
+作者: 张三
 标签:
-  - tech
-  - docker
-分类: Technology
+  - 技术
+  - Docker
+分类: 技术教程
 字数统计: "1248"
 阅读时间: "4分钟"
 ---
 ```
 
-## 🎨 Customization
+## 🎨 自定义
 
-### Change Heatmap Colors
+### 修改热力图颜色
 
-Edit `snippets/dashboard-stats.css` and the color array in `dashboard-template.md`:
+编辑 `snippets/dashboard-stats.css`，找到热力图单元格颜色定义：
 
 ```css
 .heatmap-cell.level-1 { background: rgba(167, 131, 1, 0.2); }
@@ -108,40 +104,42 @@ Edit `snippets/dashboard-stats.css` and the color array in `dashboard-template.m
 .heatmap-cell.level-4 { background: rgba(167, 131, 1, 0.95); }
 ```
 
-Replace `rgba(167, 131, 1, ...)` with your preferred color (e.g., `rgba(0, 122, 255, ...)` for blue).
+将 `rgba(167, 131, 1, ...)` 改为你喜欢的颜色（如 `rgba(0, 122, 255, ...)` 为蓝色）。
 
-### Add/Remove Stat Cards
+同样修改 `templates/仪表盘模板.md` 中的内联 SVG 颜色数组。
 
-In `dashboard-template.md`, find the `Stats Cards` section and modify the array:
+### 修改统计卡片
+
+在 `templates/仪表盘模板.md` 中找到 `Stats Cards` 部分，添加/删除卡片：
 
 ```javascript
-[['🆕', 'New Metric', 'value']].forEach(...)
+[['🆕', '新标签', '数值'], /* 添加新卡片 */].forEach(...)
 ```
 
-## ⚙️ How It Works
+## ⚙️ 工作原理
 
-1. **Batch Scanning** — Reads all Markdown files in batches of 30 to avoid UI blocking
-2. **Frontmatter Parsing** — Uses Obsidian `metadataCache` with regex fallback for Chinese field names
-3. **Word Counting** — Strips frontmatter, counts raw characters
-4. **Time Handling** — `创建时间` > `创建日期` > file `mtime` (fallback)
-5. **Rendering** — Uses `this.container` API and SVG for Electron compatibility
+1. **批量扫描**：以 30 篇/批的速度读取所有 Markdown 文件，避免阻塞 UI
+2. **Frontmatter 解析**：优先使用 Obsidian `metadataCache`，中文字段名回退到正则提取
+3. **字数统计**：去除 frontmatter 后，按原始字符数统计
+4. **时间处理**：`创建时间` > `创建日期` > 文件修改时间（回退）
+5. **可视化渲染**：使用 `this.container` API 和 SVG 进行渲染，确保 Electron 兼容性
 
-## 📁 Project Structure
+## 📁 项目结构
 
 ```
 obsidian-dashboard/
-├── README.md                         # This file
-├── LICENSE                           # MIT License
+├── README.md                         # 说明文档
+├── LICENSE                           # MIT 协议
 ├── snippets/
-│   └── dashboard-stats.css           # CSS styles (copy to .obsidian/snippets/)
+│   └── dashboard-stats.css           # CSS 样式（复制到 .obsidian/snippets/）
 └── templates/
-    └── dashboard-template.md         # Dashboard template (copy into your vault)
+    └── 仪表盘模板.md                  # 仪表盘文档模板（复制到 Vault 中）
 ```
 
-## 🤝 Contributing
+## 🤝 贡献
 
-Issues and pull requests are welcome!
+欢迎提交 Issue 和 PR！
 
-## 📄 License
+## 📄 协议
 
 MIT License — Copyright (c) 2025 [Panda-995](https://github.com/Panda-995)
