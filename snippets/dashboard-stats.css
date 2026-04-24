@@ -1,0 +1,215 @@
+/*
+   仪表盘 - 统计卡片和热力图样式
+   与 Dashboard-Zen 风格保持一致
+*/
+
+/* ── 统计卡片网格 ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.stat-card {
+  background: var(--background-secondary);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--background-modifier-border);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+  font-size: 1.5em;
+  line-height: 1;
+}
+
+.stat-value {
+  font-size: 1.8em;
+  font-weight: 700;
+  color: var(--text-normal);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.75em;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── 热力图 ── */
+.heatmap-container {
+  margin: 24px 0;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.heatmap-months {
+  display: flex;
+  margin-left: 32px;
+  margin-bottom: 8px;
+  height: 16px;
+}
+
+.heatmap-month {
+  font-size: 0.65em;
+  color: var(--text-faint);
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 0 3px;
+  align-items: start;
+}
+
+.heatmap-day-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.day-label {
+  height: 12px;
+  font-size: 0.55em;
+  color: var(--text-faint);
+  font-weight: 600;
+  line-height: 12px;
+}
+
+.heatmap-cells {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 12px);
+  grid-gap: 3px;
+}
+
+.heatmap-cell {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.5);
+  z-index: 1;
+}
+
+.heatmap-cell.level-0 {
+  background: var(--background-modifier-border);
+}
+
+.heatmap-cell.level-1 { background: rgba(167, 131, 1, 0.2); }
+.heatmap-cell.level-2 { background: rgba(167, 131, 1, 0.45); }
+.heatmap-cell.level-3 { background: rgba(167, 131, 1, 0.7); }
+.heatmap-cell.level-4 { background: rgba(167, 131, 1, 0.95); }
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  margin-left: 32px;
+  font-size: 0.7em;
+  color: var(--text-faint);
+  font-weight: 600;
+}
+
+.legend-cell {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.legend-cell.level-0 { background: var(--background-modifier-border); }
+.legend-cell.level-1 { background: rgba(167, 131, 1, 0.2); }
+.legend-cell.level-2 { background: rgba(167, 131, 1, 0.45); }
+.legend-cell.level-3 { background: rgba(167, 131, 1, 0.7); }
+.legend-cell.level-4 { background: rgba(167, 131, 1, 0.95); }
+
+/* ── 最近文件 ── */
+.recent-files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recent-file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--background-primary);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: 1px solid transparent;
+}
+
+.recent-file-item:hover {
+  background: var(--background-modifier-hover);
+  border-color: var(--interactive-accent);
+  transform: translateX(4px);
+}
+
+.recent-file-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.recent-file-name {
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--text-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recent-file-meta {
+  font-size: 0.75em;
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.recent-file-arrow {
+  color: var(--text-faint);
+  font-size: 0.9em;
+  flex-shrink: 0;
+  margin-left: 12px;
+  transition: color 0.25s ease;
+}
+
+.recent-file-item:hover .recent-file-arrow {
+  color: var(--interactive-accent);
+}
+
+/* ── 响应式 ── */
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
