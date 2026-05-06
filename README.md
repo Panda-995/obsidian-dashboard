@@ -156,6 +156,8 @@ obsidian-dashboard/
 
 欢迎提交 Issue 和 PR！
 
+友情链接：https://linux.do/
+
 ## 📄 协议
 
 MIT License — Copyright (c) 2025 [Panda-995](https://github.com/Panda-995)
