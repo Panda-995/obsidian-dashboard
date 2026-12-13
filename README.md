@@ -1,207 +1,46 @@
-# 🏠 Obsidian 知识库仪表盘
+# Obsidian 知识库仪表盘
 
-> 一键扫描 Obsidian 仓库，展示全面的知识库统计与可视化
+想知道最近写了多少、哪类文章最多，或者今天有哪些热点值得跟进？把下面的模板复制进 Obsidian，像打开普通笔记一样打开它们即可。两份模板相互独立，只统计自己的笔记时不需要申请 API Key。
 
-自动扫描整个 Obsidian Vault 中的所有 Markdown 文件，在单个文档中展示完整的知识库统计：
+| 模板 | 打开后能看到什么 | 额外要求 |
+| --- | --- | --- |
+| [知识库仪表盘](templates/仪表盘模板.md) | 字数、热力图、月度趋势、分类与标签、长文排行、最近更新 | 读取当前库的 Markdown 文件 |
+| [热点追踪](templates/热点追踪仪表盘模板.md) | 多平台榜单、跨平台共振、热点走势、选题池和今日简报 | 联网及 RedFox API Key |
 
-- **📊 统计卡片** — 总字数、总笔记数、今日字数、7 日日均
-- **📅 年度创作热力图** — GitHub 风格贡献热力图，近 365 天创作记录
-- **🔥 创作连续记录** — 当前连续天数、历史最长连续、有创作天数、篇均阅读时长
-- **📊 月度创作趋势** — 近 12 个月创作量柱状图
-- **📅 30 天创作日历** — 月视图日历，直观看到每日创作量
-- **🔄 创作节奏环形图** — 按星期统计创作分布（周一为一周起始）
-- **📅 年度概览** — 按年份统计笔记数、总字数、篇均字数
-- **🏷️ 标签云** — 标签使用频率可视化
-- **📂 分类统计** — 文章分类条形统计
-- **💊 文章健康度** — 简介/标签/字数统计/阅读时间填写率
-- **📏 笔记字数分布** — 5 档字数区间分布
-- **🔗 链接统计** — 内链/外链数量、篇均字数、篇均阅读时长
-- **📚 Top 10 长文** — 字数最多的 10 篇文章
-- **🔄 最近更新** — 最近更新的 10 篇文章
-- **🕐 最近创建** — 最近创建的 10 篇文章
+## 安装
 
-## 🔥 最新更新
+1. 在 Obsidian 的社区插件中安装并启用 [Dataview](https://github.com/blacksmithgu/obsidian-dataview)，打开 **Dataview → Enable JavaScript Queries**。模板会执行 JavaScript，请先检查代码，只运行可信来源的模板。
+2. 将 [dashboard-stats.css](snippets/dashboard-stats.css) 放入当前库的 `.obsidian/snippets/` 目录。在「设置 → 外观 → CSS 代码片段」刷新列表，启用 `dashboard-stats`。
+3. 将需要的模板作为完整的 `.md` 文件放进库中，保留开头的 `cssclasses` 和整个 `dataviewjs` 代码块。切换到阅读视图，等待加载完成。
 
-**v1.1.0（2026-06-23）** 新增可直接运行在 Obsidian 中的热点追踪仪表盘：
+## 让统计读懂你的笔记
 
-- 全网热点按百度、微博、抖音、知乎、B站、快手、头条分开展示
-- 支持抖音 / 小红书 / 公众号热榜，以及 AI 公众号 / AI B站 / AI 小红书昨日榜
-- 支持共振热点、新入榜 / 连续在榜 / 消退、7 / 14 天趋势
-- 支持关注词、屏蔽词、选题池和一键生成今日简报
-- API Key 与工作数据保存在 Obsidian 本地，不依赖本地后端或其他常驻项目
+可在一篇笔记顶部加上这些属性，再打开知识库仪表盘：
 
-完整版本说明见 [CHANGELOG.md](CHANGELOG.md)。
-
-## 🚀 快速开始
-
-### 前置条件
-
-1. 安装以下 Obsidian 插件：
-   - [Dataview](https://github.com/blacksmithgu/obsidian-dataview)（核心，必须）
-   - [Obsidian Style Settings](https://github.com/mgmeyers/obsidian-style-settings)（可选，用于主题样式调节）
-   - [Datacore](https://github.com/moelkaufman/obsidian-datacore)（可选）
-
-2. 在 Obsidian 设置中启用 DataviewJS：**设置 → Dataview → Enable JavaScript Queries**。
-
-### 安装步骤
-
-#### 1. 添加 CSS 样式
-
-将 `snippets/dashboard-stats.css` 复制到你的 Obsidian Vault 目录下的 `.obsidian/snippets/` 文件夹：
-
-```
-你的Vault目录/
-└── .obsidian/
-    └── snippets/
-        └── dashboard-stats.css
+```yaml
+---
+创建日期: 2026-06-22
+更新时间: 2026-06-23
+分类: NAS
+tags: [Docker, 备份]
+简介: 整理家里的备份方案
+---
 ```
 
-在 Obsidian **设置 → 外观 → CSS 代码片段** 中启用 `dashboard-stats`。
+- **热力图不是逐日编辑记录。** 模板根据创建日期归集文章字数，不会还原每天实际新增的字数。缺少有效创建日期的文章可能不会显示在对应日期。
+- **字数是字符数。** 模板去掉开头的属性区和首尾空白后计算文本长度，Markdown 标记也会计入。`字数统计` 和 `阅读时间` 属性另用于检查资料填写情况。
+- **不必批量修改旧笔记。** 模板开头的 `const F` 管理属性名。比如习惯使用 `date`，把它加入 `created` 数组即可。默认依次识别 `创建时间`、`创建日期` 和 `ctime`。
 
-#### 2. 创建仪表盘文档
+## 用热榜整理选题
 
-将 `templates/仪表盘模板.md` 的内容复制到你的 Obsidian Vault 中的任意位置（建议命名为 `00-仪表盘` 或 `Dashboard`）。
+在热点追踪页填入 RedFox API Key，保存并刷新榜单。关注词会高亮命中内容，屏蔽词会过滤不想看到的条目。将有价值的话题加入选题池，进入「今日简报」，点「生成今日简报笔记」，新文件会写入 `Hot/今日简报/YYYY-MM/`。
 
-如果需要热点追踪，把 `templates/热点追踪仪表盘模板.md` 复制到 Vault 中即可。该模板已内嵌仪表盘样式，不依赖外部 CSS snippet；它会直接在 Obsidian 中调用 RedFox 热榜接口，默认覆盖：
+热点数据来自外部服务。密钥与筛选配置保存在当前 Obsidian 的 `localStorage` 中，不要把密钥写在模板正文里。同步 Markdown 文件不会自动同步这些设置。
 
-- 全网实时热点
-- 抖音昨日榜
-- 小红书昨日榜
-- 公众号昨日榜
-- AI 公众号昨日榜
-- AI B站昨日榜
-- AI 小红书昨日榜
+## 常见问题
 
-使用方式：
+- **只看到代码：** 检查 Dataview 的 JavaScript 查询开关和阅读视图。
+- **有数字、没有布局：** 检查 CSS 片段是否已启用，并核对模板最上方的 `cssclasses`。
+- **大库加载较慢：** 首次运行要分批读取文件，先等待扫描结束，避免连续刷新。
 
-1. 在模板页面顶部输入 RedFox API Key，点击「保存 Key」
-2. 配置「关注词 / 屏蔽词」，点击「保存策略」
-3. 点击「刷新全部榜单」抓取当前全网热点和各平台昨日榜
-4. 首次使用可点击「补抓 7 天历史」或「补抓 14 天历史」，生成趋势基线
-5. 通过「榜单 / 共振热点 / 新入连续消退 / 选题池 / 今日简报」切换工作视图
-6. 需要沉淀的热点可点击「加入选题」或「存为笔记」
-
-内置能力：
-
-- 全网热点按媒体拆分展示，不混成一个总榜
-- 关注词高亮，屏蔽词从榜单、共振和简报中隐藏
-- 共振热点：基于本地标题相似度识别跨平台同时出现的热点
-- 新入榜 / 连续在榜 / 消退：基于本地历史快照计算生命周期
-- 选题池：本地记录待跟进、已跟进、已发布、忽略
-- 今日简报：一键生成 Markdown 简报到 `Hot/今日简报/`
-
-说明：API Key、关注词、屏蔽词、选题池和视图状态仅保存在当前 Obsidian 的 `localStorage`，不会写入 Vault 文件。刷新和补抓历史会消耗 RedFox 调用额度；补抓 14 天历史约等于 6 个昨日榜数据源 × 14 天，即约 84 次接口调用。
-
-#### 3. 刷新文档
-
-打开该文档，DataviewJS 代码块将自动执行，扫描全库并展示统计数据。首次加载可能需要 10-30 秒（取决于笔记数量）。
-
-## 📝 笔记属性配置
-
-仪表盘支持**自定义笔记属性名**，无需修改核心代码——只需编辑 `templates/仪表盘模板.md` 顶部的 `F` 配置对象：
-
-```javascript
-const F = {
-  created: ['创建时间', '创建日期', 'ctime'],
-  updated: ['更新时间', '更新日期', 'utime'],
-  author:   '作者',
-  desc:     '简介',
-  tags:     ['标签', 'tags'],
-  category: '分类',
-  wordCount:'字数统计',
-  readTime: '阅读时间',
-};
-```
-
-- 把字段名改为你自己的习惯命名即可（如把 `创建时间` 改为 `date`）
-- 支持多个备选名称（用数组），按优先级依次查找
-- 兼容英文 frontmatter（如 `tags`、`date` 等）
-
-### 常见配置示例
-
-如果你习惯使用英文字段名：
-
-```javascript
-const F = {
-  created: ['date', 'created', 'ctime'],
-  updated: ['updated', 'utime'],
-  author: 'author',
-  desc: 'description',
-  tags: ['tags', 'tag'],
-  category: 'category',
-  wordCount: 'wordCount',
-  readTime: 'readingTime',
-};
-```
-
-如果你习惯使用自定义字段名：
-
-```javascript
-const F = {
-  created: ['写于', '创建于'],
-  updated: ['最后修改', '更新于'],
-  author: '署名',
-  desc: '摘要',
-  tags: ['标记'],
-  category: '栏目',
-  wordCount: '字数',
-  readTime: '阅读',
-};
-```
-
-## 🎨 自定义
-
-### 修改热力图颜色
-
-编辑 `snippets/dashboard-stats.css`，找到热力图单元格颜色定义：
-
-```css
-.heatmap-cell.level-1 { background: rgba(167, 131, 1, 0.2); }
-.heatmap-cell.level-2 { background: rgba(167, 131, 1, 0.45); }
-.heatmap-cell.level-3 { background: rgba(167, 131, 1, 0.7); }
-.heatmap-cell.level-4 { background: rgba(167, 131, 1, 0.95); }
-```
-
-将 `rgba(167, 131, 1, ...)` 改为你喜欢的颜色（如 `rgba(0, 122, 255, ...)` 为蓝色）。
-
-同样修改 `templates/仪表盘模板.md` 中的内联 SVG 颜色数组。
-
-### 修改统计卡片
-
-在 `templates/仪表盘模板.md` 中找到 `Stats Cards` 部分，添加/删除卡片：
-
-```javascript
-[['🆕', '新标签', '数值'], /* 添加新卡片 */].forEach(...)
-```
-
-## ⚙️ 工作原理
-
-1. **批量扫描**：以 30 篇/批的速度读取所有 Markdown 文件，避免阻塞 UI
-2. **Frontmatter 解析**：优先使用 Obsidian `metadataCache`，中文字段名回退到正则提取
-3. **字数统计**：去除 frontmatter 后，按原始字符数统计
-4. **时间处理**：`创建时间` > `创建日期` > 文件修改时间（回退）
-5. **可视化渲染**：使用 `this.container` API 和 SVG 进行渲染，确保 Electron 兼容性
-
-## 📁 项目结构
-
-```
-obsidian-dashboard/
-├── CHANGELOG.md                      # 版本更新记录
-├── README.md                         # 说明文档
-├── LICENSE                           # MIT 协议
-├── snippets/
-│   └── dashboard-stats.css           # CSS 样式（复制到 .obsidian/snippets/）
-└── templates/
-    ├── 仪表盘模板.md                  # 知识库仪表盘模板
-    └── 热点追踪仪表盘模板.md          # 热点追踪仪表盘模板
-```
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 PR！
-
-友情链接：https://linux.do/
-
-## 📄 协议
-
-MIT License — Copyright (c) 2025 [Panda-995](https://github.com/Panda-995)
+[更新记录](CHANGELOG.md) · [反馈问题](https://github.com/Panda-995/obsidian-dashboard/issues) · [MIT 许可证](LICENSE)
